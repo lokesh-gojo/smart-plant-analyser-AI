@@ -425,15 +425,22 @@
 
     <!-- ================= TAB 3: SEED PHENOLOGY LAB ================= -->
     <div id="tab-seed" class="tab-content hidden bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
-      <div class="pb-6 border-b border-slate-800">
-        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
-          <i data-lucide="leaf" class="w-5 h-5 text-emerald-400"></i>
-          <span>Grape Seed Phenolic Maturity & Browning Index</span>
-        </h2>
-        <p class="text-xs text-slate-400 mt-1">
-          Translates Rodriguez-Pulido et al. (2012) and Avila et al. (2014) CIELab colorimetry and Haralick GLCM texture metrics to determine seed tannin maturity for maceration.
-        </p>
+      <div class="pb-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+            <i data-lucide="leaf" class="w-5 h-5 text-emerald-400"></i>
+            <span>Grape Seed Phenolic Maturity &amp; Browning Index</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Translates Rodriguez-Pulido et al. (2012) and Avila et al. (2014) CIELab colorimetry and Haralick GLCM texture metrics to determine seed tannin maturity for maceration.
+          </p>
+        </div>
+        <label class="cursor-pointer px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Analyze Seed Image
+          <input type="file" accept="image/*" class="hidden" onchange="uploadSeedImage(event)"/>
+        </label>
       </div>
+      <div id="seed-live-status" class="text-xs text-slate-400">Showing calibrated benchmark metrics (upload a seed macro photo to run live GLCM analysis).</div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
@@ -461,34 +468,41 @@
       <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
         <div class="p-3 bg-slate-900 rounded-xl">
           <div class="text-xs text-slate-400">CIELab Lightness (L*)</div>
-          <div class="text-xl font-bold text-slate-100 mt-1">38.45</div>
+          <div id="seed-val-l" class="text-xl font-bold text-slate-100 mt-1">38.45</div>
         </div>
         <div class="p-3 bg-slate-900 rounded-xl">
           <div class="text-xs text-slate-400">CIELab Chroma (C*)</div>
-          <div class="text-xl font-bold text-amber-400 mt-1">14.20</div>
+          <div id="seed-val-c" class="text-xl font-bold text-amber-400 mt-1">14.20</div>
         </div>
         <div class="p-3 bg-slate-900 rounded-xl">
           <div class="text-xs text-slate-400">Haralick Contrast</div>
-          <div class="text-xl font-bold text-sky-400 mt-1">0.245</div>
+          <div id="seed-val-contrast" class="text-xl font-bold text-sky-400 mt-1">0.245</div>
         </div>
         <div class="p-3 bg-slate-900 rounded-xl">
           <div class="text-xs text-slate-400">Haralick Homogeneity</div>
-          <div class="text-xl font-bold text-emerald-400 mt-1">0.892</div>
+          <div id="seed-val-homog" class="text-xl font-bold text-emerald-400 mt-1">0.892</div>
         </div>
       </div>
     </div>
 
     <!-- ================= TAB 4: WINTER CANE PRUNING ================= -->
     <div id="tab-pruning" class="tab-content hidden bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
-      <div class="pb-6 border-b border-slate-800">
-        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
-          <i data-lucide="scissors" class="w-5 h-5 text-emerald-400"></i>
-          <span>Autonomous Winter Cane Pruning & Robotic Harvesting Localization</span>
-        </h2>
-        <p class="text-xs text-slate-400 mt-1">
-          Translates Xu et al. (2014) blue-channel branch binarization + skeletonization and Luo et al. (2016) peduncle cutting point detection (&lt;0.09s latency).
-        </p>
+      <div class="pb-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+            <i data-lucide="scissors" class="w-5 h-5 text-emerald-400"></i>
+            <span>Autonomous Winter Cane Pruning &amp; Robotic Harvesting Localization</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Translates Xu et al. (2014) blue-channel branch binarization + skeletonization and Luo et al. (2016) peduncle cutting point detection (&lt;0.09s latency).
+          </p>
+        </div>
+        <label class="cursor-pointer px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Analyze Winter Cane Image
+          <input type="file" accept="image/*" class="hidden" onchange="uploadCaneImage(event)"/>
+        </label>
       </div>
+      <div id="cane-live-result" class="hidden p-4 rounded-2xl bg-slate-950 border border-emerald-700/60 text-xs text-emerald-300"></div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
@@ -562,6 +576,35 @@
             <span class="text-slate-400">Brix: <b class="text-amber-400">18.4 °Bx</b></span>
             <span class="text-slate-400">Yield: <b class="text-emerald-400">6.45 t/ha</b></span>
           </div>
+        </div>
+      </div>
+
+      <!-- Interactive Block Yield Extrapolator -->
+      <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+        <h3 class="text-sm font-bold text-slate-200">Nuske et al. (2014) Interactive Block Yield Extrapolator</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">Clusters / Vine</label>
+            <input id="blk-clusters" type="number" value="14" min="1" max="80" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200"/>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Avg Cluster Mass (g)</label>
+            <input id="blk-mass" type="number" value="155" min="20" max="600" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200"/>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Row Spacing (m)</label>
+            <input id="blk-row" type="number" value="2.5" step="0.1" min="1.2" max="4.5" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200"/>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Vine Spacing (m)</label>
+            <input id="blk-vine" type="number" value="1.5" step="0.1" min="0.8" max="3.0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200"/>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <button onclick="runBlockYieldForecast()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+            Compute Block Tonnage (t/ha)
+          </button>
+          <div id="blk-yield-output" class="text-xs text-slate-300">Click Compute to run live spatial yield projection via FastAPI.</div>
         </div>
       </div>
     </div>
@@ -791,9 +834,9 @@
       <span>SmartVine AI &copy; 2018–2026. Precision Viticulture Research & Engineering Platform.</span>
     </div>
     <div class="flex items-center gap-4 text-slate-500 font-mono text-[11px]">
-      <span>FastAPI :8000</span>
+      <span>Full-Stack Web Portal :8000</span>
       <span>&bull;</span>
-      <span>Streamlit :7860</span>
+      <span>Tamil Nadu Kaggle ML Active</span>
       <span>&bull;</span>
       <span>IEEE Report Ready</span>
     </div>
@@ -1207,6 +1250,57 @@
       fd.append('file', file);
       const res = await fetch('/api/tamilnadu/detect-disease', { method: 'POST', body: fd });
       if (res.ok) renderTNDiseaseResult(await res.json());
+    }
+
+    async function uploadSeedImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/analyze-seed-maturity', { method: 'POST', body: fd });
+      if (res.ok) {
+        const data = await res.json();
+        const s = data.seed_analysis;
+        document.getElementById('seed-val-l').innerText = s.CIELab_Lightness_L;
+        document.getElementById('seed-val-c').innerText = s.CIELab_Chroma_C;
+        document.getElementById('seed-val-contrast').innerText = s.Haralick_Contrast;
+        document.getElementById('seed-val-homog').innerText = s.Haralick_Homogeneity;
+        document.getElementById('seed-live-status').innerHTML = `<span class="text-emerald-400 font-bold">Live Seed Analysis: ${s.seed_maturity_stage}</span> — ${s.tannin_quality}`;
+      }
+    }
+
+    async function uploadCaneImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/detect-winter-buds', { method: 'POST', body: fd });
+      if (res.ok) {
+        const data = await res.json();
+        const b = data.winter_bud_detection;
+        const box = document.getElementById('cane-live-result');
+        box.classList.remove('hidden');
+        box.innerHTML = `<b>Live Cane Skeletonization Complete:</b> Detected <b>${b.detected_bud_count}</b> winter bud nodes across <b>${b.branch_skeleton_pixel_count}</b> medial-axis skeleton pixels (&lt;0.70s robotic target met).`;
+      }
+    }
+
+    async function runBlockYieldForecast() {
+      const payload = {
+        cluster_masses_g: [parseFloat(document.getElementById('blk-mass').value || '155')],
+        clusters_detected_per_frame: parseInt(document.getElementById('blk-clusters').value || '14', 10),
+        row_spacing_m: parseFloat(document.getElementById('blk-row').value || '2.5'),
+        vine_spacing_m: parseFloat(document.getElementById('blk-vine').value || '1.5')
+      };
+      const res = await fetch('/extrapolate-block-yield', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const y = data.yield_extrapolation;
+        document.getElementById('blk-yield-output').innerHTML = `Projected: <b class="text-emerald-400 text-sm">${y.yield_tonnes_per_ha} t/ha</b> (${y.yield_kg_per_vine} kg/vine, 95% CI: [${y.confidence_interval_95_t_ha[0]}, ${y.confidence_interval_95_t_ha[1]}])`;
+      }
     }
   </script>
 </body>

@@ -436,7 +436,7 @@ def build_ieee_pdf(output_pdf_path: str = "paper/SmartVine_IEEE_Research_Report.
     story.append(Paragraph(
         "To deliver precision viticulture insights directly to vineyard managers and agronomists, SmartVine AI includes a full-stack production suite: "
         "(1) an asynchronous <b>FastAPI REST backend</b> (`app/api.py`) exposing sub-200ms inference endpoints for single captures, video frames, and batch row passes; "
-        "(2) an interactive <b>Streamlit Grower Dashboard</b> (`app/dashboard.py`) across 5 operational modes with dual-stream visual overlays; "
+        "(2) a complete <b>Full-Stack Interactive Website</b> (`app/static/index.html`) spanning Vision Studio, Veraison Phenology, Seed Lab, Cane Pruning, Vineyard Map, and Tamil Nadu Kaggle Crop &amp; Disease ML; "
         "(3) a dark-themed <b>React + Tailwind CSS web application</b> (`frontend/`); and "
         "(4) a <b>PostgreSQL / Supabase relational schema</b> (`sql/supabase_schema.sql`) tracking blocks, vine coordinates, and longitudinal yield projections. "
         "The complete environment is containerized via Docker and Docker Compose.",

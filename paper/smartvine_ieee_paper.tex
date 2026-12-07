@@ -62,8 +62,8 @@ SmartVine AI is engineered as five interconnected agronomic processing pipelines
 Raw Field Image $\to$ CIELab Luminance Balance \& CLAHE $\to$ Scale Estimation $\to$\\
 Dual-Stream: [YOLOv8-Seg / Color Pixel Classifiers] $\to$\\
 Morphology \& 3D Rotational Disk Volume $\to$\\
-Multi-Output Regressors ($^\circ\text{Brix}$, $\text{pH}$) + MobileNetV3 Grad-CAM $\to$\\
-FastAPI REST Services \& Streamlit / React Dashboard}}}
+Multi-Output Regressors ($^\circ\text{Brix}$, $\text{pH}$) + Pathology Lesion Saliency $\to$\\
+FastAPI REST Services \& Full-Stack Web Portal}}}
 \caption{System information flow from optical capture to agronomic reporting.}
 \label{fig:architecture}
 \end{figure}
@@ -213,9 +213,9 @@ Winter Bud / Peduncle Cut Point & 82.0 & $< 700.0$ \\
 \section{Software Deployment \& Cloud Infrastructure}
 The software stack is packaged into a containerized, cloud-agnostic architecture:
 \begin{itemize}
-    \item **FastAPI Backend (`app/api.py`):** Asynchronous REST service delivering sub-200ms JSON agronomic payloads and binary overlay streaming.
-    \item **Streamlit Dashboard (`app/dashboard.py`):** Multi-mode grower interface enabling visual canopy inspection, phenology tracking, and yield simulation.
-    \item **React Frontend (`frontend/`):** Tailwind CSS dashboard for spatial block visualization and mobile monitoring.
+    \item \textbf{FastAPI Backend (\texttt{app/api.py}):} Asynchronous REST service delivering sub-200ms JSON agronomic payloads and static web portal hosting.
+    \item \textbf{Complete Interactive Web Portal (\texttt{app/static/index.html}):} Multi-tab web application supporting Vision Studio, Veraison Phenology, Seed Lab, Robotic Cane Pruning, Spatial Block Yield, Tamil Nadu Kaggle ML, and IEEE Research Hub.
+    \item \textbf{React Frontend (\texttt{frontend/}):} Modular Tailwind CSS dashboard component for spatial block visualization and mobile monitoring.
     \item **Spatial PostgreSQL Schema (`sql/supabase_schema.sql`):** Supabase-compatible schema tracking vineyard blocks, vine GPS points, and longitudinal ripeness tables.
 \end{itemize}
 

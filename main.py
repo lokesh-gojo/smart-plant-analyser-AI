@@ -2,7 +2,7 @@
 SmartVine AI — Unified Command-Line Runner (CLI)
 Translates Seng et al. (IEEE Access, 2018) into a unified terminal tool.
 Executes end-to-end precision viticulture analysis on single captures, batch sequences,
-or launches FastAPI & Streamlit services.
+or launches the full-stack FastAPI web application.
 """
 
 import argparse
@@ -164,20 +164,14 @@ def main():
     parser.add_argument("--cultivar", type=str, default="Sauvignon Blanc", help="Grape variety name")
     parser.add_argument("--output", type=str, default="outputs", help="Directory for output reports and visual artifacts")
     parser.add_argument("--benchmark", action="store_true", help="Generate and run benchmark test on synthetic GrapeCS-ML sample")
-    parser.add_argument("--serve", action="store_true", help="Launch FastAPI REST backend on port 8000")
-    parser.add_argument("--dashboard", action="store_true", help="Launch Streamlit interactive dashboard on port 7860")
+    parser.add_argument("--serve", action="store_true", help="Launch Full-Stack Website & FastAPI backend on port 8000")
 
     args = parser.parse_args()
 
     if args.serve:
         import uvicorn
-        print("Launching SmartVine AI FastAPI backend on http://0.0.0.0:8000 ...")
+        print("Launching SmartVine AI Complete Website & API on http://127.0.0.1:8000 ...")
         uvicorn.run("app.api:app", host="0.0.0.0", port=8000, reload=False)
-        return
-
-    if args.dashboard:
-        print("Launching Streamlit Agronomic Dashboard on port 7860 ...")
-        os.system("streamlit run app/dashboard.py --server.port 7860")
         return
 
     if args.benchmark or args.image is None:

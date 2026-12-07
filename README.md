@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 [![FastAPI](https://img.shields.io/badge/FastAPI-2.0-teal.svg)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-red.svg)](https://streamlit.io/)
+[![Web Portal](https://img.shields.io/badge/Website-Full--Stack-emerald.svg)](http://127.0.0.1:8000/)
 [![YOLOv8](https://img.shields.io/badge/Ultralytics-YOLOv8--Seg-purple.svg)](https://github.com/ultralytics/ultralytics)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-orange.svg)](https://pytorch.org/)
 
@@ -78,10 +78,11 @@ SmartVine AI/
 │   ├── aquino_smartphone_counter.py # Aquino CIELab L* specular maxima & 5-neighbor proximity
 │   ├── row_mosaic_tracker.py # Farias et al. SIFT feature tracking to prevent duplicate bunch counts
 │   └── data_loader.py       # Dyostem Excel ground-truth parser & synthetic benchmark generator
-├── app/                     # Full-Stack Web & REST Serving
-│   ├── api.py               # FastAPI production REST backend
-│   └── dashboard.py         # Streamlit interactive precision viticulture dashboard
-├── frontend/                # React + Tailwind CSS Production Frontend
+├── app/                     # Full-Stack Web Application & REST Serving
+│   ├── api.py               # FastAPI production REST backend & web server
+│   └── static/
+│       └── index.html       # Complete multi-tab interactive web portal
+├── frontend/                # React + Tailwind CSS Frontend Source
 │   ├── package.json
 │   ├── index.html
 │   └── src/
@@ -96,7 +97,7 @@ SmartVine AI/
 │   └── test_pipeline.py     # 6-stage quantitative verification test suite
 ├── sample_data/             # Benchmark test images & ground-truth metadata
 ├── outputs/                 # Output visual overlays & JSON agronomic reports
-├── Dockerfile               # Multi-service container (FastAPI + Streamlit)
+├── Dockerfile               # Full-stack web container (FastAPI + Web Portal)
 ├── docker-compose.yml       # Production Docker Compose orchestration
 ├── requirements.txt         # Pinned Python package dependencies
 ├── train_colab.py           # Automated cloud training script
@@ -161,28 +162,18 @@ python -m unittest tests/test_pipeline.py
 ```
 *Validates reference scale accuracy, color-space classification baselines, stacked autoencoders, berry counting, Leave-One-Out chemical regressors, and robotic pruning execution speed ($<0.70\text{s}$).*
 
-### Step 4: Launch Interactive Streamlit Dashboard
-```bash
-streamlit run app/dashboard.py --server.port 7860
-```
-Open [http://localhost:7860](http://localhost:7860) in your browser. Includes 5 interactive operational modes:
-1. Canopy In-Field Analysis & Yield
-2. Longitudinal Phenology & Veraison
-3. Seed Phenolic Maturity & Browning
-4. Winter Vine Pruning & Bud Detection
-5. Block-Level Yield Forecasting
-
-### Step 5: Launch FastAPI REST Inference Backend
+### Step 4: Launch the Complete Website & REST API
 ```bash
 uvicorn app.api:app --host 0.0.0.0 --port 8000
 ```
-Interactive Swagger documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs).
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser for the full multi-tab web portal (Vision Studio, Veraison Curve, Seed Lab, Cane Pruning, Vineyard Map, Tamil Nadu Kaggle ML, and IEEE Research Hub).  
+Interactive Swagger documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-### Step 6: Deploy with Docker Compose
+### Step 5: Deploy with Docker Compose
 ```bash
 docker compose up --build
 ```
-Spins up both the FastAPI backend (`:8000`) and Streamlit frontend (`:7860`) with healthcheck monitoring.
+Spins up the complete SmartVine AI web server & REST API (`:8000`) with healthcheck monitoring.
 
 ---
 

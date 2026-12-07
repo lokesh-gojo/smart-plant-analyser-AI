@@ -928,7 +928,7 @@ export default function SmartVineDashboard() {
         <div className="flex items-center gap-4 text-slate-500 font-mono text-[11px]">
           <span>FastAPI :8000</span>
           <span>&bull;</span>
-          <span>Streamlit :7860</span>
+          <span>Tamil Nadu Kaggle ML</span>
           <span>&bull;</span>
           <span>Vite React :3000</span>
         </div>
