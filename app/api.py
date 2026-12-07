@@ -7,6 +7,8 @@ Translates all 5 domains and 15 sections of Seng et al. (IEEE Access, 2018).
 from typing import List, Dict, Any, Optional
 import os
 import io
+import json
+import base64
 import cv2
 import numpy as np
 from fastapi import FastAPI, UploadFile, File, Form, Query, HTTPException
@@ -24,6 +26,7 @@ from src.pruning_and_seeds import detect_winter_buds_and_cutting_point, evaluate
 from src.phenology_growth_tracker import analyze_bunch_time_series
 from src.yield_3d_extrapolator import estimate_cluster_3d_volume, extrapolate_vineyard_block_yield
 from src.row_mosaic_tracker import VineyardRowTracker
+from src.tamilnadu_crops_ml import predict_tamilnadu_crop_disease, predict_tamilnadu_yield
 
 app = FastAPI(
     title="SmartVine AI — Precision Viticulture CV & ML API",
@@ -68,11 +71,13 @@ def startup_event():
                 pass
 
 
-# Mount static directory for complete web portal and paper assets
+# Mount static directory for complete web portal, paper assets, and Kaggle samples
 os.makedirs("app/static", exist_ok=True)
 os.makedirs("paper", exist_ok=True)
+os.makedirs("sample_data", exist_ok=True)
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 app.mount("/paper", StaticFiles(directory="paper"), name="paper")
+app.mount("/sample_data", StaticFiles(directory="sample_data"), name="sample_data")
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -99,7 +104,8 @@ def system_status():
             "Winter Pruning Bud Detection & Robotic Peduncle Cutting Point",
             "Coombe & McCarthy Double-Sigmoid Phenology Tracker",
             "3D Rotational Disk Volume & Block Yield Extrapolator (t/ha)",
-            "SIFT Anti-Duplicate Row Video Tracker"
+            "SIFT Anti-Duplicate Row Video Tracker",
+            "Tamil Nadu Multi-Crop Yield & Disease ML (Kaggle)"
         ]
     }
 
@@ -355,3 +361,100 @@ def extrapolate_block_yield_endpoint(payload: BlockYieldRequest):
         vine_spacing_m=payload.vine_spacing_m
     )
     return {"status": "success", "yield_extrapolation": res}
+
+
+# ---------------------------------------------------------------------------
+# Tamil Nadu Regional Crop Yield & Multi-Crop Disease Detection Endpoints
+# ---------------------------------------------------------------------------
+
+def _encode_bgr_to_data_url(bgr_img: np.ndarray) -> str:
+    """Encodes an OpenCV BGR frame to a base64 JPEG data URL for web rendering."""
+    ok, buf = cv2.imencode(".jpg", bgr_img, [int(cv2.IMWRITE_JPEG_QUALITY), 88])
+    if not ok:
+        return ""
+    b64 = base64.b64encode(buf.tobytes()).decode("ascii")
+    return f"data:image/jpeg;base64,{b64}"
+
+
+@app.get("/api/tamilnadu/overview")
+def tamilnadu_overview():
+    """Returns Kaggle Tamil Nadu crop statistics, district metadata, and trained ML verification metrics."""
+    report_path = "outputs/tamilnadu_ml_report.json"
+    if not os.path.exists(report_path):
+        raise HTTPException(
+            status_code=404,
+            detail="Tamil Nadu ML report not generated yet. Run `python -m src.tamilnadu_crops_ml`."
+        )
+    with open(report_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+class TamilNaduYieldRequest(BaseModel):
+    district: str = Field("THENI", example="THENI")
+    crop: str = Field("Grapes", example="Grapes")
+    season: str = Field("Whole Year", example="Whole Year")
+    area_ha: float = Field(150.0, gt=0.0, example=150.0)
+    crop_year: int = Field(2025, example=2025)
+
+
+@app.post("/api/tamilnadu/predict-yield")
+def tamilnadu_predict_yield_endpoint(payload: TamilNaduYieldRequest):
+    """Predicts production (tonnes) and yield (t/ha) for any Tamil Nadu district & crop."""
+    try:
+        prediction = predict_tamilnadu_yield(
+            district=payload.district,
+            crop=payload.crop,
+            season=payload.season,
+            area_ha=payload.area_ha,
+            crop_year=payload.crop_year
+        )
+        return {"status": "success", "prediction": prediction}
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/tamilnadu/detect-disease")
+async def tamilnadu_detect_disease_endpoint(
+    file: Optional[UploadFile] = File(None),
+    sample_class: Optional[str] = Query(None, description="Optional held-out Kaggle sample class name to verify")
+):
+    """
+    Detects plant disease across Tamil Nadu multi-crop Kaggle classes (Grapes, Rice/Paddy, Banana),
+    returning predicted crop/disease, top-3 probabilities, spray alert, and lesion saliency overlay.
+    """
+    bgr_img = None
+    ground_truth_label = None
+    source_name = "uploaded_image"
+
+    if file is not None:
+        contents = await file.read()
+        np_arr = np.frombuffer(contents, np.uint8)
+        bgr_img = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+        source_name = file.filename or "uploaded_image"
+    elif sample_class:
+        report_path = "outputs/tamilnadu_ml_report.json"
+        if os.path.exists(report_path):
+            with open(report_path, "r", encoding="utf-8") as f:
+                rep = json.load(f)
+            samples = rep.get("tamilnadu_disease_ml", {}).get("heldout_verification_samples", {})
+            sample_path = samples.get(sample_class)
+            if sample_path and os.path.exists(sample_path):
+                bgr_img = cv2.imread(sample_path)
+                ground_truth_label = sample_class
+                source_name = os.path.basename(sample_path)
+
+    if bgr_img is None:
+        raise HTTPException(status_code=400, detail="Provide a valid leaf image file or valid sample_class.")
+
+    res = predict_tamilnadu_crop_disease(bgr_img)
+    overlay = res.pop("lesion_overlay_bgr")
+
+    return {
+        "status": "success",
+        "source": source_name,
+        "ground_truth_class": ground_truth_label,
+        "exact_match": (res["predicted_class"] == ground_truth_label) if ground_truth_label else None,
+        "diagnosis": res,
+        "original_image_data_url": _encode_bgr_to_data_url(bgr_img),
+        "lesion_overlay_data_url": _encode_bgr_to_data_url(overlay)
+    }

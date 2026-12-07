@@ -22,6 +22,8 @@ from src.pruning_and_seeds import detect_winter_buds_and_cutting_point, evaluate
 from src.phenology_growth_tracker import analyze_bunch_time_series, double_sigmoid_growth
 from src.yield_3d_extrapolator import estimate_cluster_3d_volume, extrapolate_vineyard_block_yield
 from src.data_loader import generate_benchmark_sample
+from src.tamilnadu_crops_ml import predict_tamilnadu_crop_disease, predict_tamilnadu_yield
+import json
 
 st.set_page_config(
     page_title="SmartVine AI — Precision Viticulture Platform",
@@ -59,7 +61,8 @@ app_mode = st.sidebar.radio(
         "📈 Longitudinal Phenology & Veraison",
         "🔬 Seed Phenolic Maturity & Browning",
         "✂️ Winter Vine Pruning & Bud Detection",
-        "📊 Block-Level Yield Forecasting"
+        "📊 Block-Level Yield Forecasting",
+        "🌾 Tamil Nadu Crops & Disease ML (Kaggle)"
     ]
 )
 
@@ -355,3 +358,57 @@ elif app_mode == "📊 Block-Level Yield Forecasting":
         st.metric("Projected Yield per Vine", f"{sim_res['yield_kg_per_vine']} kg/vine")
         st.metric("Projected Block Yield", f"{sim_res['yield_tonnes_per_ha']} Tonnes/Hectare")
         st.info(f"95% Confidence Interval: **{sim_res['confidence_interval_95_t_ha'][0]} – {sim_res['confidence_interval_95_t_ha'][1]} t/ha**")
+
+
+# ---------------------------------------------------------
+# Mode 6: Tamil Nadu Crops & Disease ML (Kaggle)
+# ---------------------------------------------------------
+elif app_mode == "🌾 Tamil Nadu Crops & Disease ML (Kaggle)":
+    st.subheader("Tamil Nadu Crop Yield & Multi-Crop Disease Detection (Kaggle Datasets)")
+    report_path = "outputs/tamilnadu_ml_report.json"
+    if not os.path.exists(report_path):
+        st.warning("Run `python -m src.tamilnadu_crops_ml` to build Tamil Nadu Kaggle models.")
+    else:
+        with open(report_path, "r", encoding="utf-8") as f:
+            tn_rep = json.load(f)
+        ym = tn_rep["tamilnadu_yield_ml"]
+        dm = tn_rep["tamilnadu_disease_ml"]
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("TN Records", f"{ym['metrics']['tn_records_used']:,}")
+        m2.metric("Districts / Crops", f"{ym['metrics']['tn_unique_districts']} / {ym['metrics']['tn_unique_crops']}")
+        m3.metric("Yield Model R²", f"{ym['metrics']['tn_log_production_r2']}")
+        m4.metric("Disease Test Accuracy", f"{dm['test_accuracy_pct']}%")
+
+        col_y, col_d = st.columns([1, 1])
+        with col_y:
+            st.markdown("### Tamil Nadu Yield Predictor")
+            sel_dist = st.selectbox("District", ym["districts"], index=ym["districts"].index("THENI") if "THENI" in ym["districts"] else 0)
+            sel_crop = st.selectbox("Crop", ym["crops"], index=ym["crops"].index("Grapes") if "Grapes" in ym["crops"] else 0)
+            sel_season = st.selectbox("Season", ym["seasons"])
+            area_val = st.number_input("Area (Hectares)", min_value=1.0, max_value=50000.0, value=150.0)
+            if st.button("Predict TN Crop Yield"):
+                pred = predict_tamilnadu_yield(sel_dist, sel_crop, sel_season, area_val)
+                st.success(f"Predicted Production: **{pred['predicted_production_tonnes']} Tonnes** ({pred['predicted_yield_t_ha']} t/ha)")
+
+        with col_d:
+            st.markdown("### Multi-Crop Leaf Disease Detection")
+            samples = dm.get("heldout_verification_samples", {})
+            sample_keys = sorted(samples.keys())
+            chosen_sample = st.selectbox("Verify Held-Out Kaggle Test Sample", sample_keys)
+            uploaded_leaf = st.file_uploader("Or Upload Custom Leaf Image", type=["jpg", "jpeg", "png"])
+
+            leaf_bgr = None
+            if uploaded_leaf:
+                arr = np.asarray(bytearray(uploaded_leaf.read()), dtype=np.uint8)
+                leaf_bgr = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+            elif chosen_sample and chosen_sample in samples and os.path.exists(samples[chosen_sample]):
+                leaf_bgr = cv2.imread(samples[chosen_sample])
+
+            if leaf_bgr is not None:
+                diag = predict_tamilnadu_crop_disease(leaf_bgr)
+                c_img1, c_img2 = st.columns(2)
+                c_img1.image(cv2.cvtColor(leaf_bgr, cv2.COLOR_BGR2RGB), caption="Input Leaf", use_container_width=True)
+                c_img2.image(cv2.cvtColor(diag["lesion_overlay_bgr"], cv2.COLOR_BGR2RGB), caption="Lesion Saliency Map", use_container_width=True)
+                st.metric("Predicted Class", f"{diag['crop_name']} — {diag['disease_name']}", f"{diag['confidence_percent']}% Confidence")
+                st.info(f"**Action:** {diag['agronomic_action']}")

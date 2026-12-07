@@ -23,10 +23,10 @@
     }
   ],
   "disease_diagnosis": {
-    "condition": "Downy_Powdery_Mildew",
-    "confidence_percent": 20.22,
+    "condition": "Leaf_Blight_Isariopsis",
+    "confidence_percent": 25.0,
     "spray_alert": false,
-    "action": "Apply copper-based protectant or sulfur sprays; increase canopy aeration."
+    "action": "Strip heavily necrotic lower leaves and apply Mancozeb (0.2%) or Chlorothalonil."
   },
   "block_yield": {
     "vines_per_hectare": 2667,

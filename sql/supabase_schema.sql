@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS cluster_metrics (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 4. Longitudinal Phenology & Yield Aggregation View
+-- 4. Longitudinal Phenology & Yield Aggregation View   
 CREATE OR REPLACE VIEW vineyard_yield_summary AS
 SELECT 
     b.block_id,
@@ -87,3 +87,39 @@ CREATE INDEX IF NOT EXISTS idx_vine_inspections_block ON vine_inspections(block_
 CREATE INDEX IF NOT EXISTS idx_vine_inspections_coords ON vine_inspections(gps_lat, gps_lon);
 CREATE INDEX IF NOT EXISTS idx_cluster_metrics_inspection ON cluster_metrics(inspection_id);
 CREATE INDEX IF NOT EXISTS idx_cluster_metrics_harvest ON cluster_metrics(harvest_ready);
+
+-- 5. Tamil Nadu Regional Crop Yield & Production Records (Kaggle Integration)
+CREATE TABLE IF NOT EXISTS tamilnadu_crop_statistics (
+    record_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    state_name TEXT NOT NULL DEFAULT 'Tamil Nadu',
+    district_name TEXT NOT NULL,
+    crop_year INT NOT NULL,
+    season TEXT NOT NULL,
+    crop_name TEXT NOT NULL,
+    area_hectares REAL NOT NULL,
+    production_tonnes REAL,
+    yield_t_ha REAL GENERATED ALWAYS AS (
+        CASE WHEN area_hectares > 0 AND production_tonnes IS NOT NULL
+             THEN production_tonnes / area_hectares ELSE NULL END
+    ) STORED,
+    data_source TEXT DEFAULT 'Kaggle_TN_Agriculture',
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 6. Multi-Crop Leaf Disease ML Detections (Grapes, Rice/Paddy, Banana)
+CREATE TABLE IF NOT EXISTS crop_disease_detections (
+    detection_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    district_name TEXT DEFAULT 'THENI',
+    crop_name TEXT NOT NULL,
+    predicted_class TEXT NOT NULL,
+    disease_name TEXT NOT NULL,
+    confidence_pct REAL NOT NULL,
+    spray_alert_triggered BOOLEAN DEFAULT FALSE,
+    agronomic_action TEXT,
+    model_architecture TEXT DEFAULT 'Hybrid_Ensemble_Voting',
+    image_path TEXT,
+    detected_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_tn_crops_district ON tamilnadu_crop_statistics(district_name, crop_name);
+CREATE INDEX IF NOT EXISTS idx_disease_crop_class ON crop_disease_detections(crop_name, predicted_class);

@@ -1,0 +1,656 @@
+{
+  "status": "verified",
+  "kaggle_sources": [
+    "aishu200023/tamilnadu-cropproduction",
+    "sridhag/cauvery-delta-paddy-yield-prediction-dataset",
+    "pbshuvro7/grape-leaf-disease",
+    "vbookshelf/rice-leaf-diseases",
+    "shifatearman/bananalsd"
+  ],
+  "tamilnadu_yield_ml": {
+    "model_path": "models\\tn_crop_yield_ml.pkl",
+    "districts": [
+      "ARIYALUR",
+      "COIMBATORE",
+      "CUDDALORE",
+      "DHARMAPURI",
+      "DINDIGUL",
+      "ERODE",
+      "KANCHIPURAM",
+      "KANNIYAKUMARI",
+      "KARUR",
+      "KRISHNAGIRI",
+      "MADURAI",
+      "NAGAPATTINAM",
+      "NAMAKKAL",
+      "PERAMBALUR",
+      "PUDUKKOTTAI",
+      "RAMANATHAPURAM",
+      "SALEM",
+      "SIVAGANGA",
+      "THANJAVUR",
+      "THE NILGIRIS",
+      "THENI",
+      "THIRUVALLUR",
+      "THIRUVARUR",
+      "TIRUCHIRAPPALLI",
+      "TIRUNELVELI",
+      "TIRUPPUR",
+      "TIRUVANNAMALAI",
+      "TUTICORIN",
+      "VELLORE",
+      "VILLUPURAM",
+      "VIRUDHUNAGAR"
+    ],
+    "crops": [
+      "Apple",
+      "Arecanut",
+      "Arhar/Tur",
+      "Ash Gourd",
+      "Bajra",
+      "Banana",
+      "Beans & Mutter(Vegetable)",
+      "Beet Root",
+      "Ber",
+      "Bhindi",
+      "Bitter Gourd",
+      "Black pepper",
+      "Bottle Gourd",
+      "Brinjal",
+      "Cabbage",
+      "Cardamom",
+      "Carrot",
+      "Cashewnut",
+      "Castor seed",
+      "Cauliflower",
+      "Citrus Fruit",
+      "Coconut",
+      "Coriander",
+      "Cotton(lint)",
+      "Cucumber",
+      "Drum Stick",
+      "Dry chillies",
+      "Dry ginger",
+      "Garlic",
+      "Gram",
+      "Grapes",
+      "Groundnut",
+      "Guar seed",
+      "Horse-gram",
+      "Jack Fruit",
+      "Jowar",
+      "Korra",
+      "Lab-Lab",
+      "Litchi",
+      "Maize",
+      "Mango",
+      "Mesta",
+      "Moong(Green Gram)",
+      "Onion",
+      "Orange",
+      "Other Cereals & Millets",
+      "Other Citrus Fruit",
+      "Other Fresh Fruits",
+      "Other Kharif pulses",
+      "Other Vegetables",
+      "Papaya",
+      "Peach",
+      "Pear",
+      "Pineapple",
+      "Plums",
+      "Pome Fruit",
+      "Pome Granet",
+      "Potato",
+      "Pulses total",
+      "Pump Kin",
+      "Ragi",
+      "Rapeseed &Mustard",
+      "Redish",
+      "Ribed Guard",
+      "Rice",
+      "Samai",
+      "Sannhamp",
+      "Sesamum",
+      "Small millets",
+      "Snak Guard",
+      "Sugarcane",
+      "Sunflower",
+      "Sweet potato",
+      "Tapioca",
+      "Tobacco",
+      "Tomato",
+      "Total foodgrain",
+      "Turmeric",
+      "Turnip",
+      "Urad",
+      "Varagu",
+      "Water Melon",
+      "Wheat",
+      "Yam"
+    ],
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "metrics": {
+      "tn_records_used": 13266,
+      "tn_unique_districts": 31,
+      "tn_unique_crops": 84,
+      "tn_log_production_r2": 0.9465,
+      "tn_log_production_mae": 0.4565,
+      "cauvery_delta_records": 88,
+      "cauvery_paddy_cv_mae_kg_ha": 150.2
+    },
+    "top_crops_production_tonnes": {
+      "Coconut": 10937742655.0,
+      "Sugarcane": 847496816.0,
+      "Rice": 100122666.0,
+      "Banana": 58716087.0,
+      "Tapioca": 55648649.0,
+      "Groundnut": 18933400.0,
+      "Maize": 11201656.0,
+      "Total foodgrain": 9121209.0,
+      "Jowar": 4905140.0,
+      "Cotton(lint)": 4277078.0,
+      "Onion": 4026295.0,
+      "Guar seed": 3514258.0
+    },
+    "tn_grape_districts": [
+      {
+        "District_Name": "COIMBATORE",
+        "records": 2,
+        "total_area_ha": 733,
+        "total_prod_tonnes": 8420.0,
+        "mean_yield_t_ha": 11.46
+      },
+      {
+        "District_Name": "DHARMAPURI",
+        "records": 2,
+        "total_area_ha": 121,
+        "total_prod_tonnes": 2052.0,
+        "mean_yield_t_ha": 16.73
+      },
+      {
+        "District_Name": "DINDIGUL",
+        "records": 2,
+        "total_area_ha": 392,
+        "total_prod_tonnes": 7300.0,
+        "mean_yield_t_ha": 19.35
+      },
+      {
+        "District_Name": "ERODE",
+        "records": 2,
+        "total_area_ha": 10,
+        "total_prod_tonnes": 213.0,
+        "mean_yield_t_ha": 19.4
+      },
+      {
+        "District_Name": "KARUR",
+        "records": 1,
+        "total_area_ha": 7,
+        "total_prod_tonnes": 169.0,
+        "mean_yield_t_ha": 24.14
+      },
+      {
+        "District_Name": "KRISHNAGIRI",
+        "records": 1,
+        "total_area_ha": 108,
+        "total_prod_tonnes": 1766.0,
+        "mean_yield_t_ha": 16.35
+      },
+      {
+        "District_Name": "MADURAI",
+        "records": 2,
+        "total_area_ha": 4,
+        "total_prod_tonnes": 68.0,
+        "mean_yield_t_ha": 19.33
+      },
+      {
+        "District_Name": "NAMAKKAL",
+        "records": 2,
+        "total_area_ha": 4,
+        "total_prod_tonnes": 87.0,
+        "mean_yield_t_ha": 19.5
+      },
+      {
+        "District_Name": "PERAMBALUR",
+        "records": 1,
+        "total_area_ha": 1,
+        "total_prod_tonnes": 15.0,
+        "mean_yield_t_ha": 15.0
+      },
+      {
+        "District_Name": "SALEM",
+        "records": 1,
+        "total_area_ha": 1,
+        "total_prod_tonnes": 24.0,
+        "mean_yield_t_ha": 24.0
+      },
+      {
+        "District_Name": "THENI",
+        "records": 2,
+        "total_area_ha": 3293,
+        "total_prod_tonnes": 70634.0,
+        "mean_yield_t_ha": 21.16
+      },
+      {
+        "District_Name": "TIRUCHIRAPPALLI",
+        "records": 2,
+        "total_area_ha": 15,
+        "total_prod_tonnes": 276.0,
+        "mean_yield_t_ha": 19.36
+      },
+      {
+        "District_Name": "TIRUNELVELI",
+        "records": 2,
+        "total_area_ha": 166,
+        "total_prod_tonnes": 3145.0,
+        "mean_yield_t_ha": 19.35
+      },
+      {
+        "District_Name": "TUTICORIN",
+        "records": 2,
+        "total_area_ha": 3,
+        "total_prod_tonnes": 53.0,
+        "mean_yield_t_ha": 19.25
+      },
+      {
+        "District_Name": "VELLORE",
+        "records": 2,
+        "total_area_ha": 69,
+        "total_prod_tonnes": 1321.0,
+        "mean_yield_t_ha": 19.35
+      },
+      {
+        "District_Name": "VIRUDHUNAGAR",
+        "records": 1,
+        "total_area_ha": 1,
+        "total_prod_tonnes": 15.0,
+        "mean_yield_t_ha": 15.0
+      }
+    ]
+  },
+  "tamilnadu_disease_ml": {
+    "model_path": "models\\tn_crop_disease_ml.pkl",
+    "best_architecture": "ExtraTrees_260",
+    "classes": [
+      "Banana__Cordana_Leaf_Spot",
+      "Banana__Healthy",
+      "Banana__Pestalotiopsis",
+      "Banana__Sigatoka",
+      "Grape__Bacterial_Rot",
+      "Grape__Downy_Mildew",
+      "Grape__Healthy",
+      "Grape__Powdery_Mildew",
+      "Rice__Bacterial_Leaf_Blight",
+      "Rice__Brown_Spot",
+      "Rice__Leaf_Smut"
+    ],
+    "train_samples": 1507,
+    "test_samples": 281,
+    "test_accuracy_pct": 94.31,
+    "test_macro_f1_pct": 93.65,
+    "model_benchmarks": {
+      "ExtraTrees_260": {
+        "accuracy": 94.31,
+        "macro_f1": 93.65
+      },
+      "Calibrated_SVM_RBF": {
+        "accuracy": 92.88,
+        "macro_f1": 92.1
+      },
+      "RandomForest_260": {
+        "accuracy": 92.17,
+        "macro_f1": 92.21
+      },
+      "Hybrid_Ensemble_Voting": {
+        "accuracy": 93.95,
+        "macro_f1": 93.78
+      }
+    },
+    "per_class_metrics": {
+      "Banana__Cordana_Leaf_Spot": {
+        "precision_pct": 96.88,
+        "recall_pct": 96.88,
+        "f1_pct": 96.88,
+        "support": 32
+      },
+      "Banana__Healthy": {
+        "precision_pct": 88.46,
+        "recall_pct": 88.46,
+        "f1_pct": 88.46,
+        "support": 26
+      },
+      "Banana__Pestalotiopsis": {
+        "precision_pct": 82.5,
+        "recall_pct": 94.29,
+        "f1_pct": 88.0,
+        "support": 35
+      },
+      "Banana__Sigatoka": {
+        "precision_pct": 100.0,
+        "recall_pct": 91.67,
+        "f1_pct": 95.65,
+        "support": 36
+      },
+      "Grape__Bacterial_Rot": {
+        "precision_pct": 95.24,
+        "recall_pct": 100.0,
+        "f1_pct": 97.56,
+        "support": 20
+      },
+      "Grape__Downy_Mildew": {
+        "precision_pct": 97.22,
+        "recall_pct": 97.22,
+        "f1_pct": 97.22,
+        "support": 36
+      },
+      "Grape__Healthy": {
+        "precision_pct": 94.59,
+        "recall_pct": 97.22,
+        "f1_pct": 95.89,
+        "support": 36
+      },
+      "Grape__Powdery_Mildew": {
+        "precision_pct": 100.0,
+        "recall_pct": 94.44,
+        "f1_pct": 97.14,
+        "support": 36
+      },
+      "Rice__Bacterial_Leaf_Blight": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 8
+      },
+      "Rice__Brown_Spot": {
+        "precision_pct": 100.0,
+        "recall_pct": 87.5,
+        "f1_pct": 93.33,
+        "support": 8
+      },
+      "Rice__Leaf_Smut": {
+        "precision_pct": 85.71,
+        "recall_pct": 75.0,
+        "f1_pct": 80.0,
+        "support": 8
+      }
+    },
+    "confusion_matrix": [
+      [
+        31,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        23,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        35,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        35,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        34,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "heldout_verification_samples": {
+      "Banana__Sigatoka": "sample_data/tamilnadu_diseases/Banana__Sigatoka.jpeg",
+      "Grape__Downy_Mildew": "sample_data/tamilnadu_diseases/Grape__Downy_Mildew.jpg",
+      "Grape__Healthy": "sample_data/tamilnadu_diseases/Grape__Healthy.jpg",
+      "Rice__Brown_Spot": "sample_data/tamilnadu_diseases/Rice__Brown_Spot.jpg",
+      "Banana__Healthy": "sample_data/tamilnadu_diseases/Banana__Healthy.jpeg",
+      "Banana__Pestalotiopsis": "sample_data/tamilnadu_diseases/Banana__Pestalotiopsis.jpeg",
+      "Grape__Bacterial_Rot": "sample_data/tamilnadu_diseases/Grape__Bacterial_Rot.jpg",
+      "Banana__Cordana_Leaf_Spot": "sample_data/tamilnadu_diseases/Banana__Cordana_Leaf_Spot.jpeg",
+      "Grape__Powdery_Mildew": "sample_data/tamilnadu_diseases/Grape__Powdery_Mildew.jpg",
+      "Rice__Bacterial_Leaf_Blight": "sample_data/tamilnadu_diseases/Rice__Bacterial_Leaf_Blight.jpg",
+      "Rice__Leaf_Smut": "sample_data/tamilnadu_diseases/Rice__Leaf_Smut.jpg"
+    }
+  },
+  "heldout_live_verification": {
+    "total_classes_checked": 11,
+    "exact_matches": 11,
+    "verification_accuracy_pct": 100.0,
+    "cases": [
+      {
+        "ground_truth": "Banana__Cordana_Leaf_Spot",
+        "predicted": "Banana__Cordana_Leaf_Spot",
+        "correct": true,
+        "confidence_pct": 93.85,
+        "crop": "Banana (Musa spp.)",
+        "disease": "Cordana Leaf Spot (Cordana musae)",
+        "spray_alert": true,
+        "sample_image": "sample_data/tamilnadu_diseases/Banana__Cordana_Leaf_Spot.jpeg"
+      },
+      {
+        "ground_truth": "Banana__Healthy",
+        "predicted": "Banana__Healthy",
+        "correct": true,
+        "confidence_pct": 69.62,
+        "crop": "Banana (Musa spp.)",
+        "disease": "Healthy Leaf",
+        "spray_alert": false,
+        "sample_image": "sample_data/tamilnadu_diseases/Banana__Healthy.jpeg"
+      },
+      {
+        "ground_truth": "Banana__Pestalotiopsis",
+        "predicted": "Banana__Pestalotiopsis",
+        "correct": true,
+        "confidence_pct": 71.92,
+        "crop": "Banana (Musa spp.)",
+        "disease": "Pestalotiopsis Leaf Spot",
+        "spray_alert": true,
+        "sample_image": "sample_data/tamilnadu_diseases/Banana__Pestalotiopsis.jpeg"
+      },
+      {
+        "ground_truth": "Banana__Sigatoka",
+        "predicted": "Banana__Sigatoka",
+        "correct": true,
+        "confidence_pct": 50.77,
+        "crop": "Banana (Musa spp.)",
+        "disease": "Sigatoka Leaf Spot (Mycosphaerella)",
+        "spray_alert": false,
+        "sample_image": "sample_data/tamilnadu_diseases/Banana__Sigatoka.jpeg"
+      },
+      {
+        "ground_truth": "Grape__Bacterial_Rot",
+        "predicted": "Grape__Bacterial_Rot",
+        "correct": true,
+        "confidence_pct": 78.85,
+        "crop": "Grape (Vitis vinifera)",
+        "disease": "Bacterial Leaf Spot / Rot",
+        "spray_alert": true,
+        "sample_image": "sample_data/tamilnadu_diseases/Grape__Bacterial_Rot.jpg"
+      },
+      {
+        "ground_truth": "Grape__Downy_Mildew",
+        "predicted": "Grape__Downy_Mildew",
+        "correct": true,
+        "confidence_pct": 45.0,
+        "crop": "Grape (Vitis vinifera)",
+        "disease": "Downy Mildew (Plasmopara viticola)",
+        "spray_alert": false,
+        "sample_image": "sample_data/tamilnadu_diseases/Grape__Downy_Mildew.jpg"
+      },
+      {
+        "ground_truth": "Grape__Healthy",
+        "predicted": "Grape__Healthy",
+        "correct": true,
+        "confidence_pct": 81.92,
+        "crop": "Grape (Vitis vinifera)",
+        "disease": "Healthy Leaf",
+        "spray_alert": false,
+        "sample_image": "sample_data/tamilnadu_diseases/Grape__Healthy.jpg"
+      },
+      {
+        "ground_truth": "Grape__Powdery_Mildew",
+        "predicted": "Grape__Powdery_Mildew",
+        "correct": true,
+        "confidence_pct": 89.23,
+        "crop": "Grape (Vitis vinifera)",
+        "disease": "Powdery Mildew (Erysiphe necator)",
+        "spray_alert": true,
+        "sample_image": "sample_data/tamilnadu_diseases/Grape__Powdery_Mildew.jpg"
+      },
+      {
+        "ground_truth": "Rice__Bacterial_Leaf_Blight",
+        "predicted": "Rice__Bacterial_Leaf_Blight",
+        "correct": true,
+        "confidence_pct": 88.08,
+        "crop": "Rice / Paddy (Oryza sativa)",
+        "disease": "Bacterial Leaf Blight (Xanthomonas oryzae)",
+        "spray_alert": true,
+        "sample_image": "sample_data/tamilnadu_diseases/Rice__Bacterial_Leaf_Blight.jpg"
+      },
+      {
+        "ground_truth": "Rice__Brown_Spot",
+        "predicted": "Rice__Brown_Spot",
+        "correct": true,
+        "confidence_pct": 72.31,
+        "crop": "Rice / Paddy (Oryza sativa)",
+        "disease": "Brown Spot (Bipolaris oryzae)",
+        "spray_alert": true,
+        "sample_image": "sample_data/tamilnadu_diseases/Rice__Brown_Spot.jpg"
+      },
+      {
+        "ground_truth": "Rice__Leaf_Smut",
+        "predicted": "Rice__Leaf_Smut",
+        "correct": true,
+        "confidence_pct": 73.08,
+        "crop": "Rice / Paddy (Oryza sativa)",
+        "disease": "Leaf Smut (Entyloma oryzae)",
+        "spray_alert": true,
+        "sample_image": "sample_data/tamilnadu_diseases/Rice__Leaf_Smut.jpg"
+      }
+    ]
+  }
+}

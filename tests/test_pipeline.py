@@ -145,6 +145,36 @@ class TestSmartVinePrecisionViticulture(unittest.TestCase):
         self.assertIn("seed_maturity_stage", seed_res)
         self.assertIn("Haralick_Contrast", seed_res)
 
+    def test_stage_7_tamilnadu_kaggle_yield_and_disease_verification(self):
+        """Stage 7: Verify Kaggle-trained Tamil Nadu crop yield and multi-crop disease detection."""
+        from src.tamilnadu_crops_ml import predict_tamilnadu_yield, predict_tamilnadu_crop_disease
+
+        # 1. Verify Tamil Nadu crop yield ML prediction
+        if os.path.exists("models/tn_crop_yield_ml.pkl"):
+            grape_pred = predict_tamilnadu_yield("THENI", "Grapes", "Whole Year", area_ha=150.0)
+            rice_pred = predict_tamilnadu_yield("THANJAVUR", "Rice", "Kharif", area_ha=250.0)
+            self.assertGreater(grape_pred["predicted_production_tonnes"], 100.0)
+            self.assertGreater(rice_pred["predicted_yield_t_ha"], 0.5)
+
+        # 2. Verify real Kaggle held-out leaf disease detection across Grape, Rice & Banana
+        samples_dir = "sample_data/tamilnadu_diseases"
+        if os.path.exists("models/tn_crop_disease_ml.pkl") and os.path.isdir(samples_dir):
+            checked = 0
+            for fname in sorted(os.listdir(samples_dir)):
+                fpath = os.path.join(samples_dir, fname)
+                expected_cls = os.path.splitext(fname)[0]
+                img = cv2.imread(fpath)
+                self.assertIsNotNone(img)
+                res = predict_tamilnadu_crop_disease(img)
+                self.assertEqual(
+                    res["predicted_class"],
+                    expected_cls,
+                    f"Mismatch on {fname}: expected {expected_cls}, got {res['predicted_class']}"
+                )
+                self.assertIn("lesion_overlay_bgr", res)
+                checked += 1
+            self.assertEqual(checked, 11, "All 11 Tamil Nadu Kaggle disease classes must verify.")
+
 
 if __name__ == "__main__":
     unittest.main()

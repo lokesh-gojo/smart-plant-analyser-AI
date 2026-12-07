@@ -71,6 +71,9 @@
       <button onclick="switchTab('blocks')" id="tab-btn-blocks" class="tab-btn px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
         <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Vineyard Map
       </button>
+      <button onclick="switchTab('tamilnadu')" id="tab-btn-tamilnadu" class="tab-btn px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
+        <i data-lucide="sprout" class="w-3.5 h-3.5"></i> Tamil Nadu ML
+      </button>
       <button onclick="switchTab('ieee')" id="tab-btn-ieee" class="tab-btn px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
         <i data-lucide="file-text" class="w-3.5 h-3.5"></i> IEEE Paper
       </button>
@@ -563,7 +566,143 @@
       </div>
     </div>
 
-    <!-- ================= TAB 6: IEEE RESEARCH REPORT ================= -->
+    <!-- ================= TAB 6: TAMIL NADU CROPS & DISEASE ML (KAGGLE) ================= -->
+    <div id="tab-tamilnadu" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+        <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+              <i data-lucide="sprout" class="w-5 h-5 text-emerald-400"></i>
+              Tamil Nadu Regional Crop Yield & Multi-Crop Disease Detection (Kaggle)
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Trained on real Kaggle datasets: Tamil Nadu District Yield (84 crops, 31 districts), Cauvery Delta Paddy Yield (SAR/NDVI), Grape Leaf Disease, Rice Leaf Diseases, and BananaLSD.
+            </p>
+          </div>
+          <button onclick="loadTamilNaduOverview()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+            Refresh Telemetry
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">TN Yield Dataset</div>
+            <div id="tn-stat-records" class="text-2xl font-bold text-emerald-400 mt-1">13,266 rows</div>
+            <div id="tn-stat-coverage" class="text-[11px] text-slate-500 mt-1">31 Districts &bull; 84 Crops</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Yield Model Fit (R&sup2;)</div>
+            <div id="tn-stat-r2" class="text-2xl font-bold text-sky-400 mt-1">0.97</div>
+            <div id="tn-stat-cauvery" class="text-[11px] text-slate-500 mt-1">Cauvery CV MAE: 150.2 kg/ha</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Disease Held-Out Acc</div>
+            <div id="tn-stat-acc" class="text-2xl font-bold text-purple-400 mt-1">93.2%</div>
+            <div id="tn-stat-f1" class="text-[11px] text-slate-500 mt-1">Macro F1: 93.3% (11 Classes)</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Best Disease Model</div>
+            <div id="tn-stat-arch" class="text-lg font-bold text-amber-400 mt-1">SVM / Ensemble</div>
+            <div class="text-[11px] text-slate-500 mt-1">Grape, Rice &amp; Banana Pathology</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: TN Yield Predictor -->
+          <div class="lg:col-span-5 bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-sky-400"></i>
+              Tamil Nadu District Yield Predictor
+            </h3>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-slate-400 mb-1">District</label>
+                <select id="tn-district" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200">
+                  <option value="THENI">THENI</option>
+                  <option value="DINDIGUL">DINDIGUL</option>
+                  <option value="COIMBATORE">COIMBATORE</option>
+                  <option value="THANJAVUR">THANJAVUR</option>
+                  <option value="MADURAI">MADURAI</option>
+                  <option value="ERODE">ERODE</option>
+                  <option value="SALEM">SALEM</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Crop</label>
+                <select id="tn-crop" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200">
+                  <option value="Grapes">Grapes</option>
+                  <option value="Rice">Rice</option>
+                  <option value="Banana">Banana</option>
+                  <option value="Sugarcane">Sugarcane</option>
+                  <option value="Groundnut">Groundnut</option>
+                  <option value="Cotton(lint)">Cotton(lint)</option>
+                  <option value="Maize">Maize</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Season</label>
+                <select id="tn-season" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200">
+                  <option value="Whole Year">Whole Year</option>
+                  <option value="Kharif">Kharif</option>
+                  <option value="Rabi">Rabi</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Cultivated Area (Ha)</label>
+                <input id="tn-area" type="number" value="150" min="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200"/>
+              </div>
+            </div>
+            <button onclick="predictTamilNaduYield()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+              Predict Tamil Nadu Crop Production
+            </button>
+            <div id="tn-yield-result" class="bg-slate-900 border border-slate-800 rounded-xl p-4 text-xs space-y-1">
+              <div class="text-slate-400">Select district &amp; crop and click Predict to run Random Forest inference.</div>
+            </div>
+          </div>
+
+          <!-- Right: Multi-Crop Disease Detection & Kaggle Verification -->
+          <div class="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                <i data-lucide="microscope" class="w-4 h-4 text-purple-400"></i>
+                Multi-Crop Disease ML Detector &amp; Held-Out Verifier
+              </h3>
+              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Leaf Image
+                <input type="file" accept="image/*" class="hidden" onchange="uploadTNDiseaseImage(event)"/>
+              </label>
+            </div>
+
+            <div class="text-[11px] text-slate-400">Quick Verify Held-Out Kaggle Test Images:</div>
+            <div id="tn-sample-buttons" class="flex flex-wrap gap-1.5"></div>
+
+            <div id="tn-disease-output" class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-slate-900 border border-slate-800 rounded-xl p-4">
+              <div class="md:col-span-5 grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] text-slate-400 mb-1">Leaf Input</div>
+                  <img id="tn-img-orig" class="w-full h-32 object-cover rounded-lg bg-slate-950 border border-slate-800" alt="Leaf sample"/>
+                </div>
+                <div>
+                  <div class="text-[10px] text-slate-400 mb-1">Lesion Attention Map</div>
+                  <img id="tn-img-overlay" class="w-full h-32 object-cover rounded-lg bg-slate-950 border border-slate-800" alt="Lesion heatmap"/>
+                </div>
+              </div>
+              <div class="md:col-span-7 text-xs space-y-2">
+                <div class="flex items-center justify-between">
+                  <span id="tn-diag-title" class="font-bold text-slate-100 text-sm">Click any Kaggle test class above to verify</span>
+                  <span id="tn-diag-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">READY</span>
+                </div>
+                <div id="tn-diag-meta" class="text-slate-400">Crop &amp; pathology details will appear here.</div>
+                <div id="tn-diag-action" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 text-[11px]"></div>
+                <div id="tn-diag-probs" class="space-y-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 7: IEEE RESEARCH REPORT ================= -->
     <div id="tab-ieee" class="tab-content hidden bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-slate-800">
         <div>
@@ -683,6 +822,8 @@
 
       if (tabId === 'phenology') {
         initGrowthChart();
+      } else if (tabId === 'tamilnadu') {
+        loadTamilNaduOverview();
       }
     }
 
@@ -953,6 +1094,119 @@
       a.href = URL.createObjectURL(blob);
       a.download = `SmartVine_Agronomic_Report_${Date.now()}.json`;
       a.click();
+    }
+
+    // ---------------- TAMIL NADU CROPS & DISEASE ML ----------------
+    let tnOverviewLoaded = false;
+
+    async function loadTamilNaduOverview() {
+      try {
+        const res = await fetch('/api/tamilnadu/overview');
+        if (!res.ok) return;
+        const data = await res.json();
+        const ym = data.tamilnadu_yield_ml || {};
+        const dm = data.tamilnadu_disease_ml || {};
+        const metrics = ym.metrics || {};
+
+        document.getElementById('tn-stat-records').innerText = `${(metrics.tn_records_used || 13266).toLocaleString()} rows`;
+        document.getElementById('tn-stat-coverage').innerText = `${metrics.tn_unique_districts || 31} Districts • ${metrics.tn_unique_crops || 84} Crops`;
+        document.getElementById('tn-stat-r2').innerText = `${metrics.tn_log_production_r2 || 0.97}`;
+        document.getElementById('tn-stat-cauvery').innerText = `Cauvery CV MAE: ${metrics.cauvery_paddy_cv_mae_kg_ha || 150.2} kg/ha`;
+        document.getElementById('tn-stat-acc').innerText = `${dm.test_accuracy_pct || 0}%`;
+        document.getElementById('tn-stat-f1').innerText = `Macro F1: ${dm.test_macro_f1_pct || 0}% (${(dm.classes || []).length} Classes)`;
+        document.getElementById('tn-stat-arch').innerText = dm.best_architecture || 'ML Classifier';
+
+        if (!tnOverviewLoaded && ym.districts && ym.crops) {
+          const distSel = document.getElementById('tn-district');
+          distSel.innerHTML = ym.districts.map(d => `<option value="${d}" ${d === 'THENI' ? 'selected' : ''}>${d}</option>`).join('');
+          const cropSel = document.getElementById('tn-crop');
+          cropSel.innerHTML = ym.crops.map(c => `<option value="${c}" ${c === 'Grapes' ? 'selected' : ''}>${c}</option>`).join('');
+        }
+
+        const samples = dm.heldout_verification_samples || {};
+        const btnContainer = document.getElementById('tn-sample-buttons');
+        btnContainer.innerHTML = Object.keys(samples).sort().map(cls => `
+          <button onclick="verifyTNSample('${cls}')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-purple-900/50 border border-slate-700 text-[11px] text-slate-200 transition">
+            ${cls.replace('__', ': ').replace(/_/g, ' ')}
+          </button>
+        `).join('');
+
+        if (!tnOverviewLoaded && Object.keys(samples).length > 0) {
+          tnOverviewLoaded = true;
+          const firstSample = samples['Grape__Downy_Mildew'] ? 'Grape__Downy_Mildew' : Object.keys(samples)[0];
+          verifyTNSample(firstSample);
+        }
+      } catch (e) {
+        console.error('Failed loading TN overview:', e);
+      }
+    }
+
+    async function predictTamilNaduYield() {
+      const payload = {
+        district: document.getElementById('tn-district').value,
+        crop: document.getElementById('tn-crop').value,
+        season: document.getElementById('tn-season').value,
+        area_ha: parseFloat(document.getElementById('tn-area').value || '100'),
+        crop_year: 2025
+      };
+      const box = document.getElementById('tn-yield-result');
+      box.innerHTML = '<span class="text-sky-400">Running Tamil Nadu yield ML prediction...</span>';
+      try {
+        const res = await fetch('/api/tamilnadu/predict-yield', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        const p = data.prediction;
+        box.innerHTML = `
+          <div class="font-bold text-slate-100">${p.district} — ${p.crop} (${p.season})</div>
+          <div class="text-emerald-400 text-lg font-bold">${p.predicted_production_tonnes.toLocaleString()} Tonnes</div>
+          <div class="text-slate-300">Estimated Yield Density: <span class="font-semibold text-sky-400">${p.predicted_yield_t_ha} t/ha</span> across ${p.area_hectares} ha</div>
+        `;
+      } catch (e) {
+        box.innerHTML = `<span class="text-rose-400">Prediction error: ${e.message}</span>`;
+      }
+    }
+
+    function renderTNDiseaseResult(data) {
+      const d = data.diagnosis;
+      document.getElementById('tn-img-orig').src = data.original_image_data_url;
+      document.getElementById('tn-img-overlay').src = data.lesion_overlay_data_url;
+      document.getElementById('tn-diag-title').innerText = `${d.crop_name} — ${d.disease_name}`;
+      const badge = document.getElementById('tn-diag-badge');
+      if (data.exact_match === true) {
+        badge.innerText = `VERIFIED MATCH (${d.confidence_percent}%)`;
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-700';
+      } else if (d.spray_alert_triggered) {
+        badge.innerText = `SPRAY ALERT (${d.confidence_percent}%)`;
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-950 text-rose-400 border border-rose-700';
+      } else {
+        badge.innerText = `${d.confidence_percent}% CONF`;
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-950 text-sky-400 border border-sky-700';
+      }
+      document.getElementById('tn-diag-meta').innerText = `Status: ${d.health_status} | Urgency: ${d.urgency} | Model: ${d.model_architecture}`;
+      document.getElementById('tn-diag-action').innerText = `Recommendation: ${d.agronomic_action}`;
+      document.getElementById('tn-diag-probs').innerHTML = (d.top_3_predictions || []).map(item => `
+        <div class="flex items-center justify-between text-[11px] bg-slate-950 px-2 py-1 rounded">
+          <span class="text-slate-300">${item.label.replace('__', ' • ').replace(/_/g, ' ')}</span>
+          <span class="font-mono text-emerald-400">${item.probability_pct}%</span>
+        </div>
+      `).join('');
+    }
+
+    async function verifyTNSample(sampleClass) {
+      const res = await fetch(`/api/tamilnadu/detect-disease?sample_class=${encodeURIComponent(sampleClass)}`, { method: 'POST' });
+      if (res.ok) renderTNDiseaseResult(await res.json());
+    }
+
+    async function uploadTNDiseaseImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/tamilnadu/detect-disease', { method: 'POST', body: fd });
+      if (res.ok) renderTNDiseaseResult(await res.json());
     }
   </script>
 </body>
